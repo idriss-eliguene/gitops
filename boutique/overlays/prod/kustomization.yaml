@@ -6,4 +6,4 @@ resources:
 - test-postsync.yaml
 images:
 - name: nginxinc/nginx-unprivileged
-  newTag: "1.27"
+  newTag: "1.28"
