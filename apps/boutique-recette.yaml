@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: boutique-recette
+  namespace: argocd
+spec:
+  project: boutique
+  source:
+    repoURL: git@github.com:idriss-eliguene/gitops.git
+    targetRevision: main
+    path: boutique/overlays/recette
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: recette
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
