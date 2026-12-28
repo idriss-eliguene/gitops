@@ -20,7 +20,7 @@ spec:
       containers:
         - name: test
           image: busybox:1.36
-          command: ["wget", "-q", "-T", "5", "-O", "-", "http://boutique"]
+          command: ["wget", "-q", "-T", "5", "-O", "-", "http://boutique/test"]
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
