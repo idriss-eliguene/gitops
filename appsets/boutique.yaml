@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: boutique
+  namespace: argocd
+spec:
+  goTemplate: true
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+  generators:
+  - git:
+      repoURL: git@github.com:idriss-eliguene/gitops.git
+      revision: main
+      directories:
+      - path: boutique/overlays/*
+  template:
+    metadata:
+      name: 'boutique-{{.path.basename}}'
+    spec:
+      project: boutique
+      source:
+        repoURL: git@github.com:idriss-eliguene/gitops.git
+        targetRevision: main
+        path: '{{.path.path}}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{.path.basename}}'
+      syncPolicy:
+        automated:
+          selfHeal: true
