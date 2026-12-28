@@ -12,6 +12,8 @@ spec:
       namespace: prod
     - server: https://kubernetes.default.svc
       namespace: recette
+    - sever: https://kubernetes.default.svc
+      namespace: preprod
   clusterResourceWhitelist:
     - group: ""
       kind: Namespace
