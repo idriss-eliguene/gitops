@@ -1,6 +1,8 @@
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
   name: interdire-latest
 spec:
   failurePolicy: Fail
@@ -17,6 +19,8 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
   name: interdire-latest-prod
 spec:
   policyName: interdire-latest

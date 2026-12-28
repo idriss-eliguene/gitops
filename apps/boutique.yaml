@@ -4,7 +4,7 @@ metadata:
   name: boutique
   namespace: argocd
 spec:
-  project: default
+  project: boutique
   source:
     repoURL: git@github.com:idriss-eliguene/gitops.git
     targetRevision: main
