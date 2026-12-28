@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: git@github.com:idriss-eliguene/gitops.git
     targetRevision: main
-    path: boutique
+    path: boutique/overlays/prod
   destination:
     server: https://kubernetes.default.svc
     namespace: prod
